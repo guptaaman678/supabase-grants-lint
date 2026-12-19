@@ -32,7 +32,7 @@ jobs:
       # is used for the checkout's pushes and for changesets/action instead.
       - name: Create a GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ secrets.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -46,7 +46,7 @@ jobs:
 
       # Node 24 ships npm 11.x; `npm stage` needs npm 11.15.0 or later. No
       # registry-url: authentication is npm trusted publishing (OIDC), no token.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           cache: npm
@@ -58,7 +58,7 @@ jobs:
       # so the steps below stage the release instead of `changeset publish`.
       - name: Create or update the Version Packages PR
         id: changesets
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           pr-title: 'chore: version packages'
           commit-message: 'chore: version packages'
